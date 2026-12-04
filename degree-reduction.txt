@@ -1,0 +1,64 @@
+Degree reduction for the 32 by 32 Zarankiewicz question
+
+Claim. If a 32 by 32 binary matrix with 190 ones has no all-one 2 by 2
+submatrix, then all row and column sums are in {4, 5, 6}. On either
+side, the non-six degrees consist of one four or two fives.
+
+Regard the matrix as the bipartite incidence graph. For any vertex v
+of degree d, remove v and all d of its neighbors on the other side.
+Each of the 31 remaining vertices on v's side loses at most one edge,
+since two would give a four-cycle through v. The 31 by (32-d) residual
+matrix therefore has at least 159-d ones. If it has e ones, then
+the number of pairs of ones in a row, summed over all rows, is at most
+choose(32-d,2). Its minimum for fixed e is achieved by balanced row
+degrees: writing e=31q+r gives 31*choose(q,2)+r*q. This minimum is
+nondecreasing in e. For d=8 the lower estimate is 294, exceeding 276.
+For d from 8 through 27 the difference between this lower estimate and
+choose(32-d,2) is nondecreasing: decreasing e by one decreases the
+balanced minimum by at most four, while decreasing 32-d by one
+decreases the available pairs by 31-d. Thus the difference is positive
+through d=27. For d>=28, the residual row length is <=4, and
+159-d > 31*(32-d), which already rules it out. The same argument
+applies to both sides.
+
+When d=7, the residual matrix has at least 152 ones and 25 columns.
+At 153 ones the balanced minimum is 302 > choose(25,2)=300.
+It follows that there are exactly 152 residual ones and every other
+vertex on v's side has exactly one neighbor in N(v).
+
+Write delta_i=6-degree(i) on v's side. The delta sum on the whole side
+is 2, and delta_v=-1. Each of the 31 remaining row degrees in the
+residual matrix is 5-delta_i, and their delta sum is 3. Thus
+
+  300 >= sum_{i != v} choose(5-delta_i, 2)
+      = (593 + sum_{i != v} delta_i^2) / 2.
+
+Consequently sum_i delta_i^2 <= 8 for any side with a degree-seven
+vertex. On such a side every positive delta is at most 2, and if k
+denotes the number of degree-seven vertices their total positive delta
+is k+2. Using delta^2 >= delta for positive integers gives
+2k+2 <= 8, so k <= 3.
+
+For any degree-seven vertex, every other vertex on its side meets its
+neighborhood exactly once as just proved. Its seven neighbors thus
+have total (degree-1) equal to 31 and total delta equal to 4.
+In particular, the positive delta among those neighbors is at least 4.
+If some side has a degree-seven vertex, the opposite side must then
+have at least two, since its total positive delta equals k+2. By
+symmetry both sides have at least two. Pick two degree-seven vertices
+on the same side. The positive delta of their common neighbors is
+at least 4+4-5=3, since the opposite side has k<=3. Each positive
+delta is at most 2, so they share at least two distinct neighbors.
+That is a four-cycle, a contradiction.
+
+All degrees are therefore at most six. On either side the deficits
+from six are nonnegative integers summing to 32*6-190=2. They have
+exactly the two forms in the claim.
+
+This is a necessary condition for 190 ones. It does not decide whether
+190 exists, and independent novelty of the degree reduction has not
+been established. The published background remains 189 <= z <= 190.
+
+Background: Collins, Riasanovsky, Wallace, and Radziszowski,
+Zarankiewicz Numbers and Bipartite Ramsey Numbers, Table 3.
+https://www.cs.rit.edu/~spr/PUBL/crwr16.pdf

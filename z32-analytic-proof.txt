@@ -1,0 +1,122 @@
+The balanced 32-by-32 Zarankiewicz value is 189
+Local research draft, 2026-11-27 JST
+
+Claim. z(32,32;2,2)=189. The upper bound below uses pair counting and
+the established permutation-code bound M(6,5)=18. It requires no SAT
+search on 32x32 matrices. The LRAT packet is a separate cross-check.
+
+We exclude 190 ones, which also excludes larger matrices by removal
+of ones. Regard a hypothetical 190-entry matrix as a balanced
+bipartite C4-free graph. The degree argument in degree-reduction.txt
+shows that every vertex has degree at most six. Each side has total
+deficit 32*6-190=2, so each has either one degree-four vertex or two
+degree-five vertices, with all remaining vertices full (degree six).
+
+1. Missing pairs and the permutation-code obstruction
+
+On either side, let the leave graph connect pairs of vertices having
+no common neighbor. The leave degree of a vertex v is
+
+  31 - sum_{u adjacent to v} (degree(u)-1).
+
+The distance-two sets in the sum are disjoint by C4-freeness. A leave
+leaf is thus exactly a full vertex with no deficient neighbor.
+
+If the opposite side has one degree-four vertex, the side under
+consideration has at least 32-2-4=26 leaves, and its leave graph has
+496-[31*choose(6,2)+choose(4,2)]=25 edges. Some two leaves must be
+adjacent, forming an isolated leave edge.
+
+In fact no isolated leave edge can occur, on either side. Otherwise
+transpose as needed and call its endpoints rows r,s. Their supports
+A,B are disjoint sets of six full columns. The other 30 rows each
+meet A once and B once. Their A-by-B cross pairs are all distinct.
+Each A or B label occurs five times among the cross pairs, so the six
+missing pairs form a perfect matching. Relabel A and B to make this
+matching the diagonal. Each full column outside A and B has one row
+with each A label and one with each B label: a repeated label would
+give a rectangle with a pivot column. It therefore specifies a
+derangement of six symbols. Two such derangements agree at most once,
+since two agreements are a rectangle between their columns. There
+are at least 18 full columns outside A and B. Appending the identity
+permutation yields at least 19 permutations of length six with
+pairwise Hamming distance at least five, contradicting M(6,5)=18.
+
+Both sides therefore have exactly two degree-five vertices, and
+neither leave graph has an isolated edge.
+
+2. A full missing partner with one deficient neighbor
+
+On the row side there are at least 32-2-10=20 leaves. Each has a
+unique missing partner, which is not a leaf. Each degree-five row
+has leave degree at most 31-(5*5-2)=8. At most one full row meets both
+deficient columns (two would give a rectangle), and its leave degree
+is 3. Thus at most 19 leave leaves can have a missing partner among
+these two degree-five rows and the possible full row touching both
+deficient columns. Some full leaf r therefore misses a full row s
+that touches exactly one deficient column.
+
+Let A and B be the respective supports. They are disjoint sets of
+size six. All six in A are full; exactly one in B is deficient, call
+it b*. Let W be the 30 rows other than r,s. Each W-row meets A once
+and meets B at most once. The sum of B degrees is 35, and s contributes
+six. Consequently exactly 29 W-rows meet B; denote the unique row
+missing B by w and its A-label by a*. The A-by-B cross labels of the
+29 rows are all distinct. For each A-label other than a*, there are
+five such cross rows (the column has degree six including r, and w
+does not meet it). Each full B column participates in five cross
+pairs and b* participates in four.
+
+3. Contradiction, for either possible degree of w
+
+If w has degree five, consider the five missing cross pairs whose
+B endpoints are full. Each of those B columns has exactly one missing
+A label, and on the A side at most one label has two missing pairs,
+namely a*; every other A label has one. Thus five edges are missing
+and at least four vertices are needed to cover them. Each missing
+pair of these full columns would be an isolated leave edge if both
+columns were leaves. Hence it must have an endpoint incident to a
+deficient row. There are only two deficient rows. The row w covers
+only its A-label among the relevant columns, and the other deficient
+row covers at most two relevant pivot columns. Those at most three
+vertices cannot cover the five missing pairs, a contradiction.
+
+If w has degree six, it has exactly five neighbors outside A and B.
+Write H for these five columns, and let e be 1 if the unique deficient
+outside column belongs to H, and 0 otherwise. There are 19 full
+outside columns and one deficient outside column. Thus 14+e full
+outside columns do not belong to H. Each meets all six B-labels:
+it has six neighbors in W excluding w, and two neighbors cannot share
+a B-label. In particular each contributes one incidence to the four
+cross rows with B-label b*.
+
+Every full column in H meets all six A-classes, and the possible
+deficient column in H meets five A-classes including a*. Their
+neighbors other than w are pairwise disjoint, since they already
+share w. Consequently they exhaust the five rows in every A-class
+different from a*, with at most e exceptional classes: the only
+possible exception is the class omitted by the deficient column.
+Of the four cross rows with B-label b*, at least three have different
+A-labels from a*. The columns in H therefore contribute at least
+3-e additional incidences to these four rows. Total incidences from
+outside A and B to the four rows are at least (14+e)+(3-e)=17. But
+each row already meets one column of A and one of B, so its outside
+degree is at most four. The total is at most 16, a contradiction.
+
+This excludes 190. The public 189-one Afzaly–McKay witness is reproduced
+in z32-lower-189.txt and checked exactly by check_rectangles.py.
+
+References and status
+- Oestergard, Classifying generalized Howell designs, Sec. 4.1, states
+  the 18 upper bound and gives its history (Deza–Vanstone, McCarthy,
+  Klove, and later checks): https://doi.org/10.1007/s10623-025-01694-w
+- Collins, Riasanovsky, Wallace and Radziszowski, Zarankiewicz Numbers
+  and Bipartite Ramsey Numbers, Table 3 lists 189/190:
+  https://www.cs.rit.edu/~spr/PUBL/crwr16.pdf
+- The Afzaly–McKay graph catalogue already displays 189 with a
+  nonexhaustive graph list. The 2026-11-27 MinMax Arena data snapshot
+  records the 189 construction as best known and leaves 190 open:
+  https://users.cecs.anu.edu.au/~bdm/data/extremal.html
+  https://minmaxarena.com/data/rectangle-free-matrices.json
+- This file records a local proof. No assertion is made about priority
+  for the numerical value or for the proof before literature review.

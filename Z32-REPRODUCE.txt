@@ -1,0 +1,43 @@
+32 x 32 rectangle-free matrix: local proof and replay packet
+
+Read z32-analytic-proof.txt and degree-reduction.txt first. The proof
+uses an established finite permutation-code bound, and no 32 x 32 SAT
+search is necessary for the analytic argument. z32-proof.txt describes
+the independent LRAT route and justifies how its four forms cover the
+only remaining degree case. A historical priority investigation is
+still required before describing the value or the proof as new.
+
+To reproduce the upper certificates, use Python 3.10 or later and a C
+compiler. Compile the bundled lrat-check.c, which is the unmodified
+checker source from marijnheule/drat-trim commit
+2e3b2dc0ecf938addbd779d42877b6ed69d9a985. Its MIT terms are at the top
+of the source. For example, with GCC:
+
+  gcc -O2 lrat-check.c -o lrat-check
+  python audit_z32.py --checker ./lrat-check
+
+On Windows, name the output lrat-check.exe and pass that name to
+--checker. The audit regenerates each DIMACS file, compares its SHA-256
+against the checked receipt, decompresses and checks the LRAT proof,
+and includes an empty-proof red control. It independently checks the
+189-entry matrix against every pair of rows. No network is required.
+
+The four LRAT files were produced with CaDiCaL 3.0.1 and checked by
+Marijn Heule's independent implementation. The checker verifies the
+Boolean formulas; the accompanying text supplies the combinatorial
+reductions that make the formulas exhaustive.
+
+The zipped data snapshot was supplied by MinMax Arena under CC BY 4.0:
+https://minmaxarena.com/data/rectangle-free-matrices.json
+The 189-one construction is that of Narjess Afzaly and Brendan McKay.
+The generating timestamp and all relevant digests are in the attached
+JSON receipts. This packet contains research artifacts only.
+
+Independent auxiliary search (optional): derangement_code.cpp, compiled
+with GCC using -O3 -std=c++20, takes a Unix-second deadline and optional
+target size. The four anchors exhaust the cycle partitions of a fixed-
+point-free permutation on six symbols. Each search recursively tests
+the compatibility graph, with greedy coloring providing a safe clique
+upper bound. The attached output excludes size 18 and includes a
+positive size-5 control. The proof itself cites the established
+permutation-code bound rather than relying on this auxiliary run.

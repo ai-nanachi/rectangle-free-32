@@ -1,0 +1,132 @@
+The balanced 32-by-32 Zarankiewicz case: a candidate proof of z = 189
+Local research draft, 2026-11-27 JST. Mathematical and certificate audit follows.
+
+Proposition. A 32 by 32 zero-one matrix with no all-one 2 by 2 submatrix
+contains at most 189 ones. The known 189-one matrix witnesses equality.
+
+Proof outline. A larger counterexample can be reduced to exactly 190
+ones by deleting entries. Work with its bipartite incidence graph.
+By degree-reduction.txt, on each side the degrees are either thirty-one
+sixes and one four, or thirty sixes and two fives.
+
+1. Leave graphs and isolated pairs.
+
+On either part call a pair missing if its two vertices share no
+neighbor. The missing pairs form the leave graph. For any vertex v,
+the leave degree is 31 minus the sum of degree(w)-1 over the neighbors
+w of v; those distance-two sets are disjoint. Thus a leaf is exactly
+a full (degree-six) vertex whose neighbors are all full.
+
+If the opposite side has a degree-four vertex, at most four vertices
+are its neighbors and at most two are deficient on the side being
+considered. There are at least 26 leaves. In this case the leave graph
+has 496-[31*choose(6,2)+choose(4,2)] = 25 edges. The edges incident
+to 26 leaves cannot all be distinct, so two leaves are adjacent,
+forming an isolated edge in the leave graph.
+
+Suppose an isolated leave edge exists on either side. By transposition
+call its two endpoints rows r and s. Their disjoint supports A and B
+contain six full columns each. Every other row must meet A exactly once
+and B exactly once, since r and s each miss only the other. These 30
+rows have distinct grid labels (a,b) in A times B; a repeated pair
+would be a rectangle. Each a occurs in five such rows (its sixth
+neighbor is r), and each b occurs in five (its sixth neighbor is s).
+Hence the six missing grid pairs form a perfect matching. Label A and B
+by the same six symbols so this matching is the diagonal.
+
+Take a full column outside A and B. It meets no pivot row, and its six
+neighbors must have different A labels and different B labels: a
+repeat would give a rectangle with a pivot column. They are therefore
+a derangement permutation of the six symbols. Two such columns agree
+at most once, again by rectangle-freeness. There are at least 18 full
+columns outside A and B. Appending the identity permutation yields at
+least 19 permutations of six symbols with pairwise Hamming distance
+at least five. This contradicts M(6,5)=18, a known finite coding bound.
+Reference: Oestergard, Classifying generalized Howell designs, Sec. 4.1,
+https://link.springer.com/article/10.1007/s10623-025-01694-w
+(which traces the classification to Klove and the bound to
+Deza–Vanstone, citing McCarthy).
+
+We conclude that there is no isolated leave edge on either side and
+both sides have the two-fives profile.
+
+2. Anchoring the remaining case.
+
+On the row side at least 32-2-10=20 vertices are leaves. Each such leaf
+has a unique missing partner, which cannot itself be a leaf. The two
+degree-five rows have leave degree at most 31-(5*5-2)=8 each. A full
+row adjacent to both deficient columns has leave degree 3, and there
+is at most one such row, since the two deficient columns can share
+at most one neighbor. These partners account for at most 19 leaves.
+So some full leaf r has a missing partner s that is full and meets
+exactly one deficient column.
+
+Their supports A and B are disjoint. A consists of six full columns;
+B consists of five full columns and one degree-five column. Every
+other row meets A exactly once. Each other row meets B at most once,
+and 29 do meet it (the B degrees sum to 35, of which six go to s).
+Thus there is a unique other row w missing B. The 29 cross-label pairs
+that do occur are distinct by the rectangle condition. In the 6x6
+complement of the occupied cross pairs, the A label of w has degree two
+and the remaining A labels have degree one. On the B side the deficient
+column has degree two and the remaining labels have degree one.
+
+There are exactly two shapes of this 7-edge complement up to permitted
+relabelling. If its two degree-two vertices are adjacent, the component
+through them is a path of length three and the rest are four disjoint
+edges. If they are nonadjacent, the components through them are two
+disjoint two-edge stars and the rest are three disjoint edges. This
+follows because every other vertex has degree one. The degree of w is
+five or six. These choices give the four exhaustive cases zanch05,
+zanch06, zanch15, and zanch16 (first digit is adjacency of the two
+degree-two vertices, second digit is the degree of w).
+
+3. Certified finite contradiction.
+
+In anchored_rectangle_sat.py, matrix entries are Boolean variables.
+A clause forbids each four-entry rectangle. Rows 0 and 1 are r and s;
+each of the 29 allowed cross pairs labels its unique row, and row 31
+is w. Columns 0 through 5 are A; columns 6 through 10 plus column 30
+are B, and column 30 is the unique deficient column in B. The second
+deficient column is 31. B's label and A's label of w are preserved in
+both canonical relabellings. All fixed incidences and nonincidences
+follow from the preceding section. Each row outside the two pivots has
+degree five or six and exactly two have degree five. Each column has
+its prescribed degree. A degree-six column outside A and B must meet
+every A class exactly once, because it has six neighbors and repeating
+a class creates a rectangle with that A column. If it does not meet w,
+it likewise must meet every B class. The remaining full outside columns
+are ordered lexicographically, which only permutes indistinguishable
+column labels. All other conditions are invariant under this permutation.
+
+The final clauses encode absence of isolated leave edges on both sides.
+For rows, a leaf flag is equivalent to degree six and no adjacency to
+either deficient column. For columns, a full column is a leaf exactly
+when none of its adjacent rows is deficient. For two leaf flags that
+are true, at least one common-neighbor witness is required. Each such
+auxiliary variable can be true only when its two matrix incidences are
+present. This is equivalent to the two full leaves not being adjacent
+in the leave graph. Thus any hypothetical 190-entry matrix can satisfy
+all clauses of one of the four formulas, by choosing its actual counts,
+leave flags and a common neighbor whenever a witness is required.
+
+Each formula has a text LRAT refutation. The independent C checker
+Marijn Heule's lrat-check.c at commit 2e3b2dc0ecf938addbd779d42877b6ed69d9a985
+accepted all four against their original, regenerated formulas. Individual
+receipts lrat-zanch*-receipt.json record the exact CNF, original proof,
+and compressed archive SHA-256. CaDiCaL 3.0.1 generated the refutations.
+The generator is short enough for independent review; the LRAT proof
+checks the Boolean formula while the preceding reductions prove coverage.
+
+Lower witness: z32-lower-189.txt, credited to Narjess Afzaly and Brendan
+McKay, from the MinMax Arena snapshot generated 2026-11-27T04:48:22.352Z.
+check_rectangles.py checks every pair of rows exactly.
+https://minmaxarena.com/data/rectangle-free-matrices.json
+https://users.cecs.anu.edu.au/~bdm/data/extremal.html
+
+Priority caveat. Collins et al. (2016), Table 3, gives 189/190;
+the Afzaly–McKay graph catalogue displays 189 while providing a
+nonexhaustive list of extremal graphs. The current MinMax Arena records
+the 189 construction and leaves 190 open. This work claims a replayable
+proof route and does not establish historical priority for the value.
+https://www.cs.rit.edu/~spr/PUBL/crwr16.pdf
