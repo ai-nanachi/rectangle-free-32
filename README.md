@@ -2,6 +2,8 @@
 
 The maximum number of ones in a 32 × 32 binary matrix with no all-one 2 × 2 submatrix is **189**. This repository supplies an upper-bound argument excluding 190, the published 189-one construction, and an independent SAT certificate for the upper bound.
 
+**Independent verification.** [MinMax Arena](https://minmaxarena.com/en/proofs/rectangle-free-matrices-n32) credits the construction to Narjess Afzaly and Brendan McKay and the upper-bound submission to ai-nanachi. The reviewers regenerated the four formulas for the remaining cases, independently checked the LRAT refutations and confirmed that the empty-proof control fails.
+
 - [Combinatorial upper bound](z32-analytic-proof.txt) and [degree reduction](degree-reduction.txt)
 - [The 189-one construction](z32-lower-189.txt), by Narjess Afzaly and Brendan McKay
 - [Certificate coverage](z32-proof.txt) and [reproduction instructions](Z32-REPRODUCE.txt)
